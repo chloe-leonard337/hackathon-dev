@@ -1,0 +1,64 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Galerie
+</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Galerie</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Defi 4 : skeleton pendant le chargement initial -->
+  @if (loading) {
+    <ion-grid>
+      <ion-row>
+        @for (s of [1,2,3,4]; track s) {
+          <ion-col size="6">
+            <ion-skeleton-text [animated]="true" class="skeleton-card"></ion-skeleton-text>
+          </ion-col>
+        }
+      </ion-row>
+    </ion-grid>
+  } @else {
+    <ion-grid>
+      <ion-row>
+        <!-- Defi 4 : skeleton card pendant la prise de photo -->
+        @if (saving) {
+          <ion-col size="6">
+            <ion-skeleton-text [animated]="true" class="skeleton-card"></ion-skeleton-text>
+          </ion-col>
+        }
+
+        @for (photo of photoService.photos; track photo.filepath; let i = $index) {
+          <ion-col size="6">
+            <div class="photo-cell" (click)="openPhoto(i)">
+              <ion-img [src]="photo.webviewPath"></ion-img>
+              @if (photo.liked) {
+                <ion-icon name="heart" class="like-badge"></ion-icon>
+              }
+            </div>
+          </ion-col>
+        }
+      </ion-row>
+    </ion-grid>
+
+    <!-- Etat vide -->
+    @if (!saving && photoService.photos.length === 0) {
+      <div class="empty-state">
+        <ion-icon name="images"></ion-icon>
+        <p>Aucune photo pour l'instant.<br />Appuyez sur l'appareil photo pour commencer.</p>
+      </div>
+    }
+  }
+
+  <ion-fab vertical="bottom" horizontal="center" slot="fixed">
+    <ion-fab-button (click)="takePhoto()">
+      <ion-icon name="camera"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

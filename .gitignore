@@ -1,0 +1,36 @@
+# Dependances
+**/node_modules/
+
+# Node embarque (workaround local, specifique a ce PC)
+tools/
+
+# Build Ionic / Angular
+appli/www/
+appli/.angular/
+appli/.sourcemaps/
+appli/dist/
+
+# Android (artefacts de build ; le projet natif lui-meme est versionne)
+appli/android/.gradle/
+appli/android/build/
+appli/android/app/build/
+appli/android/captures/
+appli/android/local.properties
+appli/android/.idea/
+appli/android/app/release/
+
+# iOS (si ajoute plus tard)
+appli/ios/App/Pods/
+appli/ios/App/build/
+
+# Secrets / environnement
+**/.env
+!**/.env.example
+
+# Outils / config locale
+.claude/
+
+# Logs / divers
+*.log
+**/.DS_Store
+Thumbs.db

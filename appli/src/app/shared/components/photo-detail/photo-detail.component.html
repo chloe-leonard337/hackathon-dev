@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Photo</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="close()">
+        <ion-icon slot="icon-only" name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" [scrollY]="false" class="detail-content">
+  <div class="carousel" #carousel (scroll)="onScroll()">
+    @for (photo of photos; track photo.filepath) {
+      <div class="slide">
+        <img [src]="photo.webviewPath" draggable="false" />
+      </div>
+    }
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    @if (current) {
+      <div class="meta">
+        <div class="meta-line">
+          <ion-icon name="calendar"></ion-icon>
+          <span>{{ current.date | date:'dd/MM/yyyy HH:mm' }}</span>
+        </div>
+        <div class="meta-line">
+          <ion-icon name="location"></ion-icon>
+          <span>{{ current.location || (current.lat != null ? 'Localisation...' : 'Position inconnue') }}</span>
+        </div>
+      </div>
+    }
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleLike()" [color]="current?.liked ? 'danger' : 'medium'">
+        <ion-icon slot="icon-only" [name]="current?.liked ? 'heart' : 'heart-outline'"></ion-icon>
+      </ion-button>
+      <ion-button (click)="deletePhoto()" color="danger">
+        <ion-icon slot="icon-only" name="trash"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>

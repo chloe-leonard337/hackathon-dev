@@ -1,0 +1,22 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Photos de ce lieu</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="close()">
+        <ion-icon slot="icon-only" name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-grid>
+    <ion-row>
+      @for (photo of photos; track photo.filepath; let i = $index) {
+        <ion-col size="4">
+          <ion-img [src]="photo.webviewPath" (click)="open(i)"></ion-img>
+        </ion-col>
+      }
+    </ion-row>
+  </ion-grid>
+</ion-content>

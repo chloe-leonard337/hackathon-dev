@@ -1,0 +1,18 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Carte
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="map-ctn">
+    @if (!mapLoaded) {
+      <div class="loading-ctn">
+        <ion-spinner></ion-spinner>
+      </div>
+    }
+    <div class="map" id="map" class="match-parent"></div>
+  </div>
+</ion-content>
